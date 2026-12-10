@@ -1,0 +1,63 @@
+# Umer Store (umerstore.pk) — first client.
+name: Umer Store
+name_urdu: عمر سٹور
+base_url: https://www.umerstore.pk
+reply_language: ur          # ur = Urdu script, roman_ur = Roman Urdu
+currency_label: Rs
+# Public key the website sends as X-Bot-Key. Set the real one with env BOT_KEY_UMERSTORE.
+public_keys: []
+allowed_origins:
+  - https://www.umerstore.pk
+  - https://umerstore.pk
+
+contact:
+  whatsapp: "923080947650"
+  phone_display: "0308 0947650"
+  email: hello@umerstore.pk
+  address: Shop No 97, 98 Model Bazaar, Near Fun Dunya, Harbanspura, Lahore
+  hours: null               # not on the website yet; add when known
+
+policy_notes:
+  - Grocery store in Lahore only. Delivery across Lahore, same day or within 24 hours where possible.
+  - Customers can also order manually by sending their list on WhatsApp.
+  - Never quote competitor stores or their prices.
+
+# Always escalate these (in addition to built-in complaint/refund/payment rules)
+escalate_topics:
+  - voice note
+
+# ---- Automatic RAG sources (crawled by POST /v1/umerstore/admin/reindex) ----
+pages:
+  - {path: /faqs, section: general, title: FAQs}
+  - {path: /returns, section: returns, title: Returns & substitutions}
+  - {path: /contact, section: contact, title: Contact us}
+  - {path: /about, section: about, title: About Umer Store}
+  - {path: /terms, section: policies, title: Terms}
+  - {path: /privacy, section: policies, title: Privacy policy}
+  - {path: /track-order, section: orders, title: Track order}
+  - {path: /, section: general, title: Home}
+
+json_sources:
+  - path: /api/settings
+    section: delivery
+    title: Delivery fee and free delivery threshold
+    keep_keys: [settings]
+    drop_keys: [id, createdAt, updatedAt, admin_email, checkout_countries_json, tax_rate, order_notification_enabled,
+                refund_notification_enabled, email_from_name, maintenance_mode, jazzcash_enabled, easypaisa_enabled,
+                payfast_enabled, stripe_enabled, paypal_enabled, auto_promo_enabled]
+  - {path: /api/delivery/areas, section: delivery, title: Delivery areas in Lahore}
+  - {path: /api/payment-methods, section: payment, title: Payment methods at checkout}
+  - {path: /api/promo-codes/active, section: promotions, title: Current auto-applied promo code}
+  - path: /api/brands
+    section: products
+    title: Brands we sell
+    drop_keys: [id, image, createdAt, updatedAt]
+
+# ---- Live lookups (never cached) ----
+live:
+  product_search: /api/products?search={q}&limit=5&page=1
+  product_detail: /api/products/{id}
+  product_url: /products/{id}
+  order_track: /api/orders/track
+  delivery_check: /api/delivery/check-area?q={q}
+  delivery_slots: /api/delivery/slots

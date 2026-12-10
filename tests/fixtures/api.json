@@ -1,0 +1,7 @@
+{
+ "/api/settings": {"settings": {"admin_email": "hello@umerstore.pk", "free_shipping_threshold": 6000, "default_shipping_rate": 300, "tax_rate": 0.08, "cod_enabled": true, "site_name": "Umer Store", "checkout_countries_json": "[]"}},
+ "/api/delivery/areas": {"groups": [{"label": "Aziz Bhatti Town", "options": ["Harbanspura", "Mughalpura", "Shadbagh"]}, {"label": "Lahore Cantonment", "options": ["Askari", "DHA"]}]},
+ "/api/payment-methods": {"paymentMethods": [{"id": "cod", "code": "cod", "displayName": "Cash on Delivery (COD)", "description": "Pay in cash when your order arrives", "isActive": true, "sortOrder": 1}], "onlinePaymentViaWhatsApp": true},
+ "/api/promo-codes/active": {"code": "SAVE10", "discountType": "percentage", "discountValue": 10, "minPurchase": 6000, "firstOrderOnly": true},
+ "/api/brands": {"brands": [{"id": 24, "name": "Umer Store", "image": "/x.png", "productCount": 148}, {"id": 8, "name": "National", "image": "/n.png", "productCount": 122}, {"id": 48, "name": "Sufi", "productCount": 104}]}
+}
