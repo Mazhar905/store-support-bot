@@ -6,6 +6,17 @@ optional `widget.js`), so the same bot can serve several client websites ("tenan
 
 First tenant: **Umer Store** (`tenants/umerstore`, https://www.umerstore.pk).
 
+## Documentation
+
+| Guide | For |
+|---|---|
+| [docs/INTEGRATION.md](docs/INTEGRATION.md) | **Start here:** add the bot to a new website, step by step (config, keys, knowledge, live lookups, widget or own UI, go-live checklist) |
+| [docs/TENANT_CONFIG.md](docs/TENANT_CONFIG.md) | Every `config.yaml` field and environment variable |
+| [docs/KNOWLEDGE.md](docs/KNOWLEDGE.md) | Automatic and manual RAG, sections, writing knowledge files, finding gaps |
+| [docs/HANDOFF_AND_SAFETY.md](docs/HANDOFF_AND_SAFETY.md) | When it hands off to a human, price/stock rules, customer data |
+| [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) | Local run, Docker, nginx, cron reindex, backups |
+| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Code map, request flow, how to extend |
+
 ## How it answers
 
 1. **Input checks**: messages over 1,000 characters are refused; card numbers, CVV, OTP, PIN or passwords
