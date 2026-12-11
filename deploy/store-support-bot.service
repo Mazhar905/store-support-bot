@@ -1,0 +1,22 @@
+[Unit]
+Description=Store Support Bot (Urdu customer support API)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=supportbot
+Group=supportbot
+WorkingDirectory=/opt/store-support-bot
+EnvironmentFile=/opt/store-support-bot/.env
+ExecStart=/opt/store-support-bot/.venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 8088 --proxy-headers --forwarded-allow-ips 127.0.0.1
+Restart=always
+RestartSec=5
+MemoryMax=400M
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/store-support-bot/data
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

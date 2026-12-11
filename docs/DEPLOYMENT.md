@@ -33,7 +33,23 @@ docker run -d --name support-bot --env-file .env -p 127.0.0.1:8088:8088 -v bot-d
 docker exec support-bot python -m scripts.ingest umerstore
 ```
 
+## Production install (Ubuntu VPS, systemd)
+
+```bash
+git clone https://github.com/Mazhar905/store-support-bot.git /tmp/ssb && sudo bash /tmp/ssb/deploy/install.sh
+sudo nano /opt/store-support-bot/.env          # set ANTHROPIC_API_KEY
+sudo systemctl restart store-support-bot
+sudo -u supportbot bash -c 'cd /opt/store-support-bot && set -a && . ./.env && .venv/bin/python -m scripts.ingest umerstore'
+```
+
+This creates a `supportbot` system user, installs to `/opt/store-support-bot`, generates the admin and widget
+keys in `.env`, runs the API on `127.0.0.1:8088` (`store-support-bot.service`) and refreshes the knowledge
+daily at 04:15 (`store-support-bot-reindex.timer`). Logs: `journalctl -u store-support-bot -f`.
+Update: `cd /opt/store-support-bot && sudo -u supportbot git pull && sudo systemctl restart store-support-bot`.
+
 ## Behind nginx (same VPS as the website)
+
+Use `deploy/nginx-location.conf` (it also blocks `/admin` from the internet). Short version:
 
 ```nginx
 location /bot/ {
@@ -50,6 +66,8 @@ Run one uvicorn worker: rate limiting and the bot cache are in memory. For more 
 Redis first.
 
 ## Keep knowledge fresh
+
+The systemd timer above does this. Without systemd, use cron:
 
 ```cron
 15 4 * * * cd /opt/store-support-bot && . .venv/bin/activate && set -a && . ./.env && python -m scripts.ingest umerstore >> data/ingest.log 2>&1

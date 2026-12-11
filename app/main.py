@@ -92,7 +92,8 @@ _hits: dict[str, deque] = defaultdict(deque)
 
 
 def rate_limit(request: Request, per_minute: int = 20) -> None:
-    ip = (request.headers.get("x-forwarded-for") or (request.client.host if request.client else "?")).split(",")[0].strip()
+    # Behind nginx: X-Real-IP is set by the proxy and cannot be spoofed by the client.
+    ip = request.headers.get("x-real-ip") or (request.client.host if request.client else "?")
     now = time.time()
     q = _hits[ip]
     while q and now - q[0] > 60:

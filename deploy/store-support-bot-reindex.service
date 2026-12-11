@@ -1,0 +1,10 @@
+[Unit]
+Description=Rebuild Store Support Bot knowledge from the website
+
+[Service]
+Type=oneshot
+User=supportbot
+WorkingDirectory=/opt/store-support-bot
+EnvironmentFile=/opt/store-support-bot/.env
+# Calls the running bot so it reloads the new index at once.
+ExecStart=/bin/sh -c 'for t in /opt/store-support-bot/tenants/*/config.yaml; do id=$(basename $(dirname $t)); curl -fsS -X POST -H "X-Admin-Key: $BOT_ADMIN_KEY" http://127.0.0.1:8088/v1/$id/admin/reindex; echo; done'
